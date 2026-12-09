@@ -64,7 +64,7 @@ call s:hi('IncSearch',    s:p.bg,         s:p.orange,       'bold')
 call s:hi('MatchParen',   s:p.yellow,     s:p.bg_visual,    'bold')
 
 " Splits, Statusline & Tabs
-call s:hi('VertSplit',    s:p.bg_subtle,  s:p.bg,           'NONE')
+call s:hi('VertSplit',    s:p.bg,  s:p.bg,           'NONE')
 call s:hi('StatusLine',   s:p.slate_blue, s:p.bg_alt,       'bold')
 call s:hi('StatusLineNC', s:p.fg_muted,   s:p.bg_alt,       'NONE')
 call s:hi('TabLine',      s:p.fg_muted,   s:p.bg_alt,       'NONE')
