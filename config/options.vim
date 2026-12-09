@@ -1,7 +1,7 @@
 " Cursor styles
-let &t_SI="\e[5 q"
-let &t_SR="\e[3 q"
-let &t_EI="\e[2 q"
+let &t_SI="\<Esc>[5 q"
+let &t_SR="\<Esc>[3 q"
+let &t_EI="\<Esc>[2 q"
 
 " Netrw
 let g:netrw_banner=0
@@ -51,6 +51,7 @@ set path+=**
 set wildignore+=**/.git/**,**/target/**
 
 " Files and undo
+set fileformat=unix
 set noswapfile
 set nobackup
 set undofile
@@ -62,4 +63,6 @@ endif
 let &undodir = s:undodir
 
 " Clipboard
-" set clipboard=unnamedplus " Not available in my Vim 8.0 installation
+if has('clipboard')
+	set clipboard+=unnamed,unnamedplus
+endif

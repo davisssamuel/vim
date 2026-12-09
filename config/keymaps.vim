@@ -23,4 +23,4 @@ xnoremap <C-l> <C-w>l
 noremap <C-c> :nohl<CR>
 
 " Open Netrw with `-` like oil.nvim
-nnoremap <silent> - :let f=expand('%:t') <Bar> execute 'Explore' <Bar> silent! call search('\V\<' . escape(f, '\') . '\>')<CR>
+nnoremap <silent> - :let f=expand('%:t') <Bar> Explore <Bar> if !empty(f) <Bar> silent! call search('\V\C\<' . escape(f, '\') . '\>') <Bar> endif<CR>
