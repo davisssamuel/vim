@@ -36,7 +36,8 @@ let s:p = {
       \ }
 
 " Helper function compatible with Vim 8.0
-function! s:hi(group, fg, bg, attr) abort
+function! s:hi(group, fg, bg, attr, ...) abort
+	let l:sp  = a:0 >= 1 ? ' guisp=' . a:1[0] : ''
     let l:cmd = 'hi ' . a:group
     let l:cmd .= ' guifg=' . a:fg[0] . ' ctermfg=' . a:fg[1]
     let l:cmd .= ' guibg=' . a:bg[0] . ' ctermbg=' . a:bg[1]
@@ -46,7 +47,7 @@ endfunction
 
 " Base & Cursor
 call s:hi('Normal',       s:p.fg,         s:p.bg,           'NONE')
-call s:hi('CursorLine',   s:p.none,       s:p.bg_highlight, 'NONE')
+call s:hi('CursorLine',   s:p.none,       s:p.bg_alt,       'NONE')
 call s:hi('CursorLineNr', s:p.slate_blue, s:p.bg_alt,       'bold')
 call s:hi('CursorColumn', s:p.none,       s:p.bg_alt,       'NONE')
 call s:hi('ColorColumn',  s:p.none,       s:p.bg_alt,       'NONE')
@@ -57,19 +58,20 @@ call s:hi('SignColumn',   s:p.fg_muted,   s:p.bg_alt,       'NONE')
 call s:hi('FoldColumn',   s:p.fg_dim,     s:p.bg_alt,       'NONE')
 call s:hi('Folded',       s:p.slate_blue, s:p.bg_alt,       'italic')
 
-" Selection, Search & Matching
+" Selection, Search, & Matching
 call s:hi('Visual',       s:p.none,       s:p.bg_visual,    'NONE')
-call s:hi('Search',       s:p.bg,         s:p.yellow,       'NONE')
+call s:hi('Search',       s:p.yellow,     s:p.bg_visual,    'bold')
 call s:hi('IncSearch',    s:p.bg,         s:p.orange,       'bold')
 call s:hi('MatchParen',   s:p.yellow,     s:p.bg_visual,    'bold')
 
-" Splits, Statusline & Tabs
+" Splits, Statusline, & Tabs
 call s:hi('VertSplit',    s:p.bg,  s:p.bg,           'NONE')
 call s:hi('StatusLine',   s:p.slate_blue, s:p.bg_alt,       'bold')
 call s:hi('StatusLineNC', s:p.fg_muted,   s:p.bg_alt,       'NONE')
 call s:hi('TabLine',      s:p.fg_muted,   s:p.bg_alt,       'NONE')
-call s:hi('TabLineFill',  s:p.none,       s:p.bg_alt,       'NONE')
+call s:hi('TabLineFill',  s:p.bg_alt,     s:p.bg_alt,       'NONE')
 call s:hi('TabLineSel',   s:p.slate_blue, s:p.bg,           'bold')
+call s:hi('QuickFixLine', s:p.none,       s:p.bg_highlight, 'bold')
 
 " Popup Menus & Completion
 call s:hi('Pmenu',        s:p.fg,         s:p.bg_highlight, 'NONE')
@@ -81,20 +83,22 @@ call s:hi('WildMenu',     s:p.bg,         s:p.yellow,       'bold')
 " Messages & Prompts
 call s:hi('ErrorMsg',     s:p.red,        s:p.none,         'bold')
 call s:hi('WarningMsg',   s:p.orange,     s:p.none,         'bold')
+call s:hi('ModeMsg',      s:p.slate_blue, s:p.none,         'bold')
 call s:hi('MoreMsg',      s:p.green,      s:p.none,         'bold')
 call s:hi('Question',     s:p.cyan,       s:p.none,         'bold')
 
-" Invisible Characters, Titles & Directories
+" Invisible Characters, Titles, & Directories
 call s:hi('NonText',      s:p.fg_dim,     s:p.none,         'NONE')
+call s:hi('EndOfBuffer',  s:p.bg,         s:p.bg,           'NONE')
 call s:hi('SpecialKey',   s:p.fg_dim,     s:p.none,         'NONE')
 call s:hi('Directory',    s:p.slate_blue, s:p.none,         'bold')
 call s:hi('Title',        s:p.yellow,     s:p.none,         'bold')
 
 " Spelling
-call s:hi('SpellBad',     s:p.red,        s:p.none,         'underline')
-call s:hi('SpellCap',     s:p.blue,       s:p.none,         'underline')
-call s:hi('SpellRare',    s:p.purple,     s:p.none,         'underline')
-call s:hi('SpellLocal',   s:p.cyan,       s:p.none,         'underline')
+call s:hi('SpellBad',     s:p.none,       s:p.none,         'underline', s:p.red)
+call s:hi('SpellCap',     s:p.none,       s:p.none,         'underline', s:p.blue)
+call s:hi('SpellRare',    s:p.none,       s:p.none,         'underline', s:p.purple)
+call s:hi('SpellLocal',   s:p.none,       s:p.none,         'underline', s:p.cyan)
 
 " Comments & Literals
 call s:hi('Comment',      s:p.fg_muted,    s:p.none, 'italic')
@@ -127,7 +131,7 @@ call s:hi('Structure',    s:p.slate_blue,  s:p.none, 'NONE')
 " Special, Errors, & Todos
 call s:hi('Special',      s:p.lavender,    s:p.none, 'NONE')
 call s:hi('Error',        s:p.red,         s:p.none, 'bold')
-call s:hi('Todo',         s:p.bg,          s:p.green,  'bold')
+call s:hi('Todo',         s:p.orange,      s:p.none, 'bold')
 
 " Diff & Diagnostics
 call s:hi('DiffAdd',      s:p.green,  s:p.bg_alt,    'NONE')
@@ -146,12 +150,35 @@ call s:hi('netrwList',     s:p.yellow,     s:p.none, 'NONE')
 call s:hi('netrwVersion',  s:p.fg_muted,   s:p.none, 'NONE')
 call s:hi('netrwHelpCmd',  s:p.cyan,       s:p.none, 'NONE')
 
-" Rust (Doc Comments)
+" Rust Doc Comments
 call s:hi('SpecialComment',           s:p.doc_comment, s:p.none, 'italic')
 call s:hi('rustCommentLineDoc',       s:p.doc_comment, s:p.none, 'italic')
 call s:hi('rustCommentBlockDoc',      s:p.doc_comment, s:p.none, 'italic')
 call s:hi('rustCommentLineDocLeader', s:p.doc_comment, s:p.none, 'italic')
 call s:hi('rustCommentBlockDocStar',  s:p.doc_comment, s:p.none, 'italic')
+
+" vim-lsp Gutter Signs
+call s:hi('LspErrorText',       s:p.red,        s:p.bg_alt, 'bold')
+call s:hi('LspWarningText',     s:p.orange,     s:p.bg_alt, 'bold')
+call s:hi('LspInformationText', s:p.cyan,       s:p.bg_alt, 'bold')
+call s:hi('LspHintText',        s:p.slate_blue, s:p.bg_alt, 'bold')
+call s:hi('LspCodeActionText',  s:p.yellow,     s:p.bg_alt, 'bold')
+
+" vim-lsp In-Buffer Diagnostic Highlights
+call s:hi('LspErrorHighlight',         s:p.none,       s:p.none,   'underline', s:p.red)
+call s:hi('LspWarningHighlight',       s:p.none,       s:p.none,   'underline', s:p.orange)
+call s:hi('LspInformationHighlight',   s:p.none,       s:p.none,   'underline', s:p.cyan)
+call s:hi('LspHintHighlight',          s:p.none,       s:p.none,   'underline', s:p.slate_blue)
+
+" vim-lsp Virtual Text Diagnostics
+call s:hi('LspErrorVirtualText',       s:p.red,        s:p.none, 'italic')
+call s:hi('LspWarningVirtualText',     s:p.orange,     s:p.none, 'italic')
+call s:hi('LspInformationVirtualText', s:p.cyan,       s:p.none, 'italic')
+call s:hi('LspHintVirtualText',        s:p.slate_blue, s:p.none, 'italic')
+
+" vim-lsp Inlay Hints
+call s:hi('lspInlayHintsType',      s:p.fg_dim, s:p.none, 'NONE')
+call s:hi('lspInlayHintsParameter', s:p.fg_dim, s:p.none, 'NONE')
 
 " Terminal ANSI Colors (Vim 8.0+ :terminal)
 if exists('*term_setansicolors')

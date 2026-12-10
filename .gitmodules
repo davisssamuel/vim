@@ -1,0 +1,15 @@
+[submodule "pack/plugins/start/asyncomplete"]
+	path = pack/plugins/start/asyncomplete
+	url = https://github.com/prabirshrestha/asyncomplete.vim
+[submodule "pack/plugins/start/asyncomplete-lsp"]
+	path = pack/plugins/start/asyncomplete-lsp
+	url = https://github.com/prabirshrestha/asyncomplete-lsp.vim
+[submodule "pack/plugins/start/commentary"]
+	path = pack/plugins/start/commentary
+	url = https://tpope.io/vim/commentary.git
+[submodule "pack/plugins/start/rust"]
+	path = pack/plugins/start/rust
+	url = https://github.com/rust-lang/rust.vim
+[submodule "pack/plugins/start/vim-lsp"]
+	path = pack/plugins/start/vim-lsp
+	url = https://github.com/prabirshrestha/vim-lsp

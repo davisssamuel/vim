@@ -24,3 +24,8 @@ noremap <C-c> :nohl<CR>
 
 " Open Netrw with `-` like oil.nvim
 nnoremap <silent> - :let f=expand('%:t') <Bar> Explore <Bar> if !empty(f) <Bar> silent! call search('\V\C\<' . escape(f, '\') . '\>') <Bar> endif<CR>
+
+" Navigating completion popup menu
+inoremap <expr> <Tab>   pumvisible() ? "\<C-n>" : "\<Tab>"
+inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
+inoremap <expr> <cr>    pumvisible() ? asyncomplete#close_popup() : "\<cr>"

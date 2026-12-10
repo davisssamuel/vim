@@ -1,12 +1,3 @@
-" Cursor styles
-let &t_SI="\<Esc>[5 q"
-let &t_SR="\<Esc>[3 q"
-let &t_EI="\<Esc>[2 q"
-
-" Netrw
-let g:netrw_banner=0
-let g:netrw_liststyle=0
-
 " Appearance
 if exists('+termguicolors') && ($COLORTERM ==# 'truecolor' || $COLORTERM ==# '24bit')
     set termguicolors
@@ -66,3 +57,12 @@ let &undodir = s:undodir
 if has('clipboard')
 	set clipboard+=unnamed,unnamedplus
 endif
+
+" Cursor styles
+let &t_SI = "\<Esc>[5 q"
+let &t_SR = "\<Esc>[3 q"
+let &t_EI = "\<Esc>[2 q"
+
+" Netrw
+let g:netrw_banner = 0
+let g:netrw_liststyle = 0
