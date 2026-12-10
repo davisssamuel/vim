@@ -31,5 +31,5 @@ inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
 inoremap <expr> <cr>    pumvisible() ? asyncomplete#close_popup() : "\<cr>"
 
 " Navigating LSP hover/diagnostic popup
-" nnoremap <buffer> <expr> <C-f> lsp#scroll(+4)
-" nnoremap <buffer> <expr> <C-b> lsp#scroll(-4)
+nnoremap <expr> <C-f> exists('*lsp#scroll') ? lsp#scroll(+4) : "\<C-f>"
+nnoremap <expr> <C-b> exists('*lsp#scroll') ? lsp#scroll(-4) : "\<C-b>"
