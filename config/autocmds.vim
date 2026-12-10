@@ -19,6 +19,7 @@ function! s:attach_lsp_keymaps() abort
 	nmap <buffer> gi         <plug>(lsp-implementation)
 	nmap <buffer> gt         <plug>(lsp-type-definition)
 	nmap <buffer> K          <plug>(lsp-hover)
+	nmap <buffer> <leader>k  :LspHover --ui=preview<CR>
 	nmap <buffer> <leader>r  <plug>(lsp-rename)
 	nmap <buffer> <leader>ca <plug>(lsp-code-action)
 	nmap <buffer> <leader>f  <plug>(lsp-document-format)
