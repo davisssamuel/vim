@@ -11,9 +11,7 @@ set number
 set relativenumber
 set signcolumn=yes
 set cursorline
-
 set laststatus=2
-set cmdheight=1
 
 " Indentation
 set tabstop=4

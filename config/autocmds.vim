@@ -30,3 +30,20 @@ augroup lsp_install
   autocmd!
   autocmd User lsp_buffer_enabled call s:attach_lsp_keymaps()
 augroup END
+
+" Style LSP popups
+function! s:style_popup() abort
+	if exists('*popup_list')
+		for l:winid in popup_list()
+			call popup_setoptions(l:winid, {
+				\ 'border': [0, 0, 0, 0],
+				\ 'padding': [0, 1, 0, 1],
+				\ })
+		endfor
+	endif
+endfunction
+
+augroup popup_style
+	autocmd!
+	autocmd User lsp_float_opened call s:style_popup()
+augroup END
