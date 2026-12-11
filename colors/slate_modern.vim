@@ -182,7 +182,7 @@ call s:hi('lspInlayHintsParameter', s:p.fg_dim, s:p.none, 'NONE')
 
 " Terminal ANSI colors
 if exists('*term_setansicolors')
-  let g:terminal_ansi_colors = [
+	let g:terminal_ansi_colors = [
         \ s:p.bg_alt[0],
         \ s:p.red[0],
         \ s:p.green[0],
