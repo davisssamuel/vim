@@ -1,4 +1,4 @@
-My Vim 8.0 configuration. Made as a reference for my air-gapped work environment.
+My Vim 8.0 configuration. Made as a reference for developing Rust on my air-gapped work environment.
 
 ---
 
