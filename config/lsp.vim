@@ -1,0 +1,80 @@
+" Virtual text
+let g:lsp_diagnostics_virtual_text_align = 'below'
+let g:lsp_diagnostics_virtual_text_wrap  = 'truncate'
+let g:lsp_diagnostics_virtual_text_padding_left = 2
+
+" Inlay hints
+let g:lsp_inlay_hints_enabled = 1
+
+" Gutter signs
+let g:lsp_diagnostics_signs_error       = {'text': 'E'}
+let g:lsp_diagnostics_signs_warning     = {'text': 'W'}
+let g:lsp_diagnostics_signs_information = {'text': 'I'}
+let g:lsp_diagnostics_signs_hint        = {'text': 'H'}
+
+" Code actions
+" let g:lsp_document_code_action_signs_hint = {'text': 'A'}
+let g:lsp_document_code_action_signs_enabled = 0
+
+" Completions
+let g:lsp_completion_documentation_enabled = 0
+let g:asyncomplete_popup_delay = -1
+
+" Hovers
+let g:lsp_hover_ui = 'preview'
+
+" Keymaps for navigating completion popup menu
+inoremap <expr> <Tab>   pumvisible() ? "\<C-n>" : "\<Tab>"
+inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
+inoremap <expr> <CR>    pumvisible() ? asyncomplete#close_popup() : "\<CR>"
+
+" Keymaps for navigating LSP hover/diagnostic popup
+nnoremap <expr> <C-f> exists('*lsp#scroll') ? lsp#scroll(+4) : "\<C-f>"
+nnoremap <expr> <C-b> exists('*lsp#scroll') ? lsp#scroll(-4) : "\<C-b>"
+
+" Attach LSP keymaps in enabled buffers
+function! s:attach_lsp_keymaps() abort
+	setlocal omnifunc=lsp#complete
+	
+	nmap <buffer> gd         <plug>(lsp-definition)
+	nmap <buffer> gr         <plug>(lsp-references)
+	nmap <buffer> gi         <plug>(lsp-implementation)
+	nmap <buffer> gt         <plug>(lsp-type-definition)
+	nmap <buffer> K          <plug>(lsp-hover)
+	nmap <buffer> <leader>r  <plug>(lsp-rename)
+	nmap <buffer> <leader>ca <plug>(lsp-code-action)
+	nmap <buffer> <leader>f  <plug>(lsp-document-format)
+	nmap <buffer> [g         <plug>(lsp-previous-diagnostic)
+	nmap <buffer> ]g         <plug>(lsp-next-diagnostic)
+endfunction
+
+augroup lsp_install
+	autocmd!
+	autocmd User lsp_buffer_enabled call s:attach_lsp_keymaps()
+augroup END
+
+" Fix `K` mapping in LSP hover previews 
+function! s:hover_or_keyword() abort
+	if &previewwindow
+		return
+	endif
+	if !empty(lsp#get_allowed_servers())
+		LspHover
+	else
+		normal! K
+	endif
+endfunction
+
+nnoremap <silent> K :call <SID>hover_or_keyword()<CR>
+
+" Register rust-analyzer
+if executable('rust-analyzer')
+	augroup lsp_rust
+		autocmd!
+		autocmd User lsp_setup call lsp#register_server({
+			\ 'name': 'rust-analyzer',
+			\ 'cmd': {server_info -> ['rust-analyzer']},
+			\ 'allowlist': ['rust'],
+			\ })
+	augroup END
+endif

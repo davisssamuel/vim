@@ -19,17 +19,8 @@ xnoremap <C-j> <C-w>j
 xnoremap <C-k> <C-w>k
 xnoremap <C-l> <C-w>l
 
-" Clear search highlighting with Ctrl+c
-nnoremap <silent> <C-c> :nohl<CR>
+" Clear search highlighting with `Ctrl+C`
+nnoremap <silent> <C-c> :nohl<Bar>pclose<CR>
 
 " Open Netrw with `-` like oil.nvim
 nnoremap <silent> - :let f=expand('%:t') <Bar> Explore <Bar> if !empty(f) <Bar> silent! call search('\V\C\<' . escape(f, '\') . '\>') <Bar> endif<CR>
-
-" Navigating completion popup menu
-inoremap <expr> <Tab>   pumvisible() ? "\<C-n>" : "\<Tab>"
-inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
-inoremap <expr> <cr>    pumvisible() ? asyncomplete#close_popup() : "\<cr>"
-
-" Navigating LSP hover/diagnostic popup
-nnoremap <expr> <C-f> exists('*lsp#scroll') ? lsp#scroll(+4) : "\<C-f>"
-nnoremap <expr> <C-b> exists('*lsp#scroll') ? lsp#scroll(-4) : "\<C-b>"
