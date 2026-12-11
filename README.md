@@ -16,3 +16,9 @@ source ~/.vim/config/keymaps.vim
 source ~/.vim/config/autocmds.vim
 source ~/.vim/config/lsp.vim
 ```
+
+---
+
+Configuration preview. Font is JetBrains Mono.
+
+![screenshot](screenshot.png)
