@@ -75,6 +75,18 @@ if executable('rust-analyzer')
 			\ 'name': 'rust-analyzer',
 			\ 'cmd': {server_info -> ['rust-analyzer']},
 			\ 'allowlist': ['rust'],
+			\ 'initialization_options': {
+            \     'rustfmt': {
+            \         'extraArgs': ['+nightly']
+            \     }
+            \ },
+            \ 'workspace_config': {
+            \     'rust-analyzer': {
+            \         'rustfmt': {
+            \             'extraArgs': ['+nightly']
+            \         }
+            \     }
+            \ }
 			\ })
 	augroup END
 endif
