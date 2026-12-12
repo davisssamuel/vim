@@ -1,27 +1,32 @@
-" Virtual text
+" Style virtual text
 let g:lsp_diagnostics_virtual_text_align = 'below'
 let g:lsp_diagnostics_virtual_text_wrap  = 'truncate'
 let g:lsp_diagnostics_virtual_text_padding_left = 2
 
-" Inlay hints
+" Enable inlay hints
 let g:lsp_inlay_hints_enabled = 1
 
-" Gutter signs
+" Format gutter signs
 let g:lsp_diagnostics_signs_error       = {'text': 'E'}
 let g:lsp_diagnostics_signs_warning     = {'text': 'W'}
 let g:lsp_diagnostics_signs_information = {'text': 'I'}
 let g:lsp_diagnostics_signs_hint        = {'text': 'H'}
 
-" Code actions
+" Hide code action gutter signs
 " let g:lsp_document_code_action_signs_hint = {'text': 'A'}
 let g:lsp_document_code_action_signs_enabled = 0
 
-" Completions
-let g:lsp_completion_documentation_enabled = 0
+" Open completion popup immediately 
 let g:asyncomplete_popup_delay = -1
+
+" Disable automatic documentation popups
+let g:lsp_completion_documentation_enabled = 0
 let g:lsp_preview_float = 0
 
-" Hovers
+" Disable automatic function signature popups
+let g:lsp_signature_help_enabled = 0
+
+" Disable floating hover popup
 let g:lsp_hover_ui = 'preview'
 
 " Keymaps for navigating completion popup menu
@@ -42,6 +47,8 @@ function! s:attach_lsp_keymaps() abort
 	nmap <buffer> gi         <plug>(lsp-implementation)
 	nmap <buffer> gt         <plug>(lsp-type-definition)
 	nmap <buffer> K          <plug>(lsp-hover)
+	nmap <buffer> <leader>h  <plug>(lsp-signature-help)
+	nmap <buffer> <C-k>      <plug>(lsp-preview-close)
 	nmap <buffer> <leader>r  <plug>(lsp-rename)
 	nmap <buffer> <leader>ca <plug>(lsp-code-action)
 	nmap <buffer> <leader>f  <plug>(lsp-document-format)
