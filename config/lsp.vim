@@ -7,10 +7,10 @@ let g:lsp_diagnostics_virtual_text_padding_left = 2
 let g:lsp_inlay_hints_enabled = 1
 
 " Format gutter signs
-let g:lsp_diagnostics_signs_error       = {'text': 'E'}
-let g:lsp_diagnostics_signs_warning     = {'text': 'W'}
-let g:lsp_diagnostics_signs_information = {'text': 'I'}
-let g:lsp_diagnostics_signs_hint        = {'text': 'H'}
+let g:lsp_diagnostics_signs_error       = {'text': 'E>'}
+let g:lsp_diagnostics_signs_warning     = {'text': 'W>'}
+let g:lsp_diagnostics_signs_information = {'text': 'I>'}
+let g:lsp_diagnostics_signs_hint        = {'text': 'H>'}
 
 " Hide code action gutter signs
 " let g:lsp_document_code_action_signs_hint = {'text': 'A'}
