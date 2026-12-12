@@ -19,6 +19,7 @@ let g:lsp_document_code_action_signs_enabled = 0
 " Completions
 let g:lsp_completion_documentation_enabled = 0
 let g:asyncomplete_popup_delay = -1
+let g:lsp_preview_float = 0
 
 " Hovers
 let g:lsp_hover_ui = 'preview'
@@ -35,7 +36,7 @@ nnoremap <expr> <C-b> exists('*lsp#scroll') ? lsp#scroll(-4) : "\<C-b>"
 " Attach LSP keymaps in enabled buffers
 function! s:attach_lsp_keymaps() abort
 	setlocal omnifunc=lsp#complete
-	
+
 	nmap <buffer> gd         <plug>(lsp-definition)
 	nmap <buffer> gr         <plug>(lsp-references)
 	nmap <buffer> gi         <plug>(lsp-implementation)
@@ -53,7 +54,7 @@ augroup lsp_install
 	autocmd User lsp_buffer_enabled call s:attach_lsp_keymaps()
 augroup END
 
-" Fix `K` mapping in LSP hover previews 
+" Fix `K` mapping in LSP hover previews
 function! s:hover_or_keyword() abort
 	if &previewwindow
 		return

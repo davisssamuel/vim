@@ -66,4 +66,4 @@ let g:netrw_banner = 0
 let g:netrw_liststyle = 0
 
 " Other
-set completeopt=menuone,noinsert,noselect,preview
+set completeopt=menuone,noinsert,noselect
