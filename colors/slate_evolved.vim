@@ -20,6 +20,7 @@ let s:bg_visual    = ['#4e4e4e', '239']
 let s:fg           = ['#d0d0d0', '252']
 let s:fg_dim       = ['#6c6c6c', '242']
 let s:fg_muted     = ['#808080', '244']
+let s:fg_punct     = ['#9e9e9e', '247']
 let s:red          = ['#ff5f5f', '203']
 let s:orange       = ['#ffaf5f', '215']
 let s:yellow       = ['#ffd787', '222']
@@ -206,10 +207,10 @@ call s:hi('Repeat',      s:fg, s:none, 'italic')
 call s:hi('Keyword',     s:fg, s:none, 'italic')
 
 " Operators and punctuation
-call s:hi('Operator',  s:fg,     s:none, 'NONE')
-call s:hi('Delimiter', s:fg_dim, s:none, 'NONE')
-call s:hi('Special',   s:fg_dim, s:none, 'NONE')
-call s:hi('Error',     s:red,    s:none, 'NONE')
+call s:hi('Operator',  s:fg,       s:none, 'NONE')
+call s:hi('Delimiter', s:fg_punct, s:none, 'NONE')
+call s:hi('Special',   s:fg_dim,   s:none, 'NONE')
+call s:hi('Error',     s:red,      s:none, 'NONE')
 
 " Preprocessor and storage
 call s:hi('PreProc',      s:fg, s:none, 'NONE')
@@ -233,7 +234,7 @@ call s:hi('rustEscape', s:green, s:none, 'NONE')
 " Punctuation fix
 " ============================================================================
 
-call s:hi('SchemePunct', s:fg_dim, s:none, 'NONE')
+call s:hi('SchemePunct', s:fg_punct, s:none, 'NONE')
 
 let s:punct_skip = 'ALLBUT,String,Character,Comment,SpecialComment,Todo,'
     \ . 'rustString,rustCharacter,rustEscape,rustCommentLine,rustCommentBlock,'
