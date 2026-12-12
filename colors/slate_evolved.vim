@@ -12,6 +12,7 @@ let g:colors_name = "slate_evolved"
 " ============================================================================
 " Palette: [gui_hex, cterm_256]
 " ============================================================================
+
 let s:bg           = ['#262626', '235']
 let s:bg_alt       = ['#303030', '236']
 let s:bg_highlight = ['#1a3a3a', '237']
@@ -34,6 +35,7 @@ let s:none         = ['NONE',    'NONE']
 " ============================================================================
 " Helper
 " ============================================================================
+
 function! s:hi(group, fg, bg, attr, ...) abort
     let l:sp  = a:0 >= 1 ? ' guisp=' . a:1[0] : ''
     let l:cmd = 'hi ' . a:group
@@ -177,7 +179,7 @@ call s:hi('lspInlayHintsParameter', s:fg_dim, s:none, 'NONE')
 " Comments
 call s:hi('Comment',        s:yellow, s:none, 'NONE')
 call s:hi('SpecialComment', s:yellow, s:none, 'NONE')
-call s:hi('Todo',           s:yellow, s:none, 'NONE')
+call s:hi('Todo',           s:orange, s:none, 'bold')
 
 " Constants
 call s:hi('Constant',  s:purple, s:none, 'NONE')
