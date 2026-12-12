@@ -5,7 +5,7 @@ endif
 
 syntax enable
 filetype plugin indent on
-colorscheme slate_modern
+colorscheme slate_evolved
 
 set number
 set relativenumber
