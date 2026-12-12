@@ -151,11 +151,11 @@ call s:hi('netrwHelpCmd',  s:fg,         s:none, 'NONE')
 " vim-lsp: gutter signs, in-buffer diagnostics, virtual text, inlay hints
 " ============================================================================
 
-call s:hi('LspErrorText',       s:red,        s:bg_alt, 'NONE')
-call s:hi('LspWarningText',     s:orange,     s:bg_alt, 'NONE')
-call s:hi('LspInformationText', s:cyan,       s:bg_alt, 'NONE')
-call s:hi('LspHintText',        s:slate_blue, s:bg_alt, 'NONE')
-call s:hi('LspCodeActionText',  s:yellow,     s:bg_alt, 'NONE')
+call s:hi('LspErrorText',       s:red,        s:bg_alt, 'bold')
+call s:hi('LspWarningText',     s:orange,     s:bg_alt, 'bold')
+call s:hi('LspInformationText', s:cyan,       s:bg_alt, 'bold')
+call s:hi('LspHintText',        s:slate_blue, s:bg_alt, 'bold')
+call s:hi('LspCodeActionText',  s:yellow,     s:bg_alt, 'bold')
 
 call s:hi('LspErrorHighlight',       s:red,        s:none, 'underline', s:red)
 call s:hi('LspWarningHighlight',     s:orange,     s:none, 'underline', s:orange)
