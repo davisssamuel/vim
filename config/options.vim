@@ -69,3 +69,4 @@ let g:netrw_liststyle = 0
 
 " Other
 set completeopt=menuone,noinsert,noselect
+runtime ftplugin/man.vim
