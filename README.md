@@ -19,8 +19,6 @@ source ~/.vim/config/lsp.vim
 
 ---
 
-Configuration preview using the `slate_modern` colorscheme. This config now uses [graphite.vim](https://github.com/davisssamuel/graphite.vim). 
-
-Font is JetBrains Mono.
+Preview uses the `slate_modern` colorscheme. This config now uses [graphite.vim](https://github.com/davisssamuel/graphite.vim). Font is JetBrains Mono.
 
 ![screenshot](screenshot.png)
