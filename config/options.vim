@@ -5,7 +5,7 @@ endif
 
 syntax enable
 filetype plugin indent on
-colorscheme slate_evolved
+colorscheme graphite
 
 set number
 set relativenumber
@@ -19,6 +19,7 @@ set softtabstop=4
 set shiftwidth=4
 set shiftround
 set autoindent
+set expandtab
 
 " Window
 set nowrap
@@ -27,6 +28,7 @@ set sidescrolloff=8
 
 set splitbelow
 set splitright
+set ruler
 
 " Search
 set ignorecase
