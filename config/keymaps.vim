@@ -24,3 +24,6 @@ nnoremap <silent> <C-c> :nohl<CR>
 
 " Open Netrw with `-` like oil.nvim
 nnoremap <silent> - :let f=expand('%:t') <Bar> Explore <Bar> if !empty(f) <Bar> silent! call search('\V\C\<' . escape(f, '\') . '\>') <Bar> endif<CR>
+
+" Check text object highlight group
+nnoremap <silent> <leader>ct :echo map(synstack(line('.'), col('.')), 'synIDattr(v:val, "name")')<CR>
