@@ -16,18 +16,18 @@ let g:lsp_diagnostics_signs_hint        = {'text': 'H>'}
 " let g:lsp_document_code_action_signs_hint = {'text': 'A'}
 let g:lsp_document_code_action_signs_enabled = 0
 
-" Open completion popup immediately 
+" Open completion popup immediately
 let g:asyncomplete_popup_delay = -1
 
 " Disable automatic documentation popups
 let g:lsp_completion_documentation_enabled = 0
-let g:lsp_preview_float = 0
 
 " Disable automatic function signature popups
 let g:lsp_signature_help_enabled = 0
 
 " Disable floating hover popup
 let g:lsp_hover_ui = 'preview'
+let g:lsp_preview_float = 0
 
 " Keymaps for navigating completion popup menu
 inoremap <expr> <Tab>   pumvisible() ? "\<C-n>" : "\<Tab>"
@@ -48,7 +48,6 @@ function! s:attach_lsp_keymaps() abort
 	nmap <buffer> gt         <plug>(lsp-type-definition)
 	nmap <buffer> K          <plug>(lsp-hover)
 	nmap <buffer> <leader>h  <plug>(lsp-signature-help)
-	nmap <buffer> <C-k>      <plug>(lsp-preview-close)
 	nmap <buffer> <leader>r  <plug>(lsp-rename)
 	nmap <buffer> <leader>ca <plug>(lsp-code-action)
 	nmap <buffer> <leader>f  <plug>(lsp-document-format)
@@ -61,7 +60,17 @@ augroup lsp_install
 	autocmd User lsp_buffer_enabled call s:attach_lsp_keymaps()
 augroup END
 
-" Fix `K` mapping in LSP hover previews
+" Fix `Ctrl+K` keymap to close LSP previews
+function! s:close_lsp_preview() abort
+    if exists('*popup_clear')
+        call popup_clear()
+    endif
+    pclose
+endfunction
+
+nnoremap <silent> <C-k> :call <SID>close_lsp_preview()<CR>
+
+" Fix `Shift+K` keymap in LSP previews
 function! s:hover_or_keyword() abort
 	if &previewwindow
 		return
