@@ -5,8 +5,8 @@
 	path = pack/plugins/start/asyncomplete-lsp
 	url = https://github.com/prabirshrestha/asyncomplete-lsp.vim
 [submodule "pack/plugins/start/commentary"]
-	path = pack/plugins/start/commentary
-	url = https://tpope.io/vim/commentary.git
+	path = pack/plugins/start/vim-commentary
+	url = https://github.com/tpope/vim-commentary
 [submodule "pack/plugins/start/rust"]
 	path = pack/plugins/start/rust
 	url = https://github.com/rust-lang/rust.vim
@@ -16,3 +16,12 @@
 [submodule "pack/plugins/start/graphite"]
 	path = pack/plugins/start/graphite
 	url = https://github.com/davisssamuel/graphite.vim
+[submodule "pack/plugins/start/fzf"]
+	path = pack/plugins/start/fzf
+	url = https://github.com/junegunn/fzf
+[submodule "pack/plugins/start/vim-fzf"]
+	path = pack/plugins/start/vim-fzf
+	url = https://github.com/junegunn/fzf.vim
+[submodule "pack/plugins/start/vim-surround"]
+	path = pack/plugins/start/vim-surround
+	url = https://github.com/tpope/vim-surround
