@@ -7,6 +7,7 @@ nnoremap <silent> <C-o> :Files<CR>
 " Grep workspace
 nnoremap <silent> <C-f> :RG<CR>
 
+" Configure colors
 let g:fzf_colors = {
     \ 'fg':          ['fg', 'FzfNormal'],
     \ 'bg':          ['bg', 'FzfNormal'],
@@ -27,19 +28,3 @@ let g:fzf_colors = {
     \ 'disabled':    ['fg', 'Comment'],
     \ 'prompt':      ['fg', 'FzfTitle']
     \ }
-
-" let g:fzf_colors = {
-"     \ 'fg':         ['fg', 'FzfNormal'],
-"     \ 'bg':         ['bg', 'FzfNormal'],
-"     \ 'hl':         ['fg', 'FzfMatch'],
-"     \ 'fg+':        ['fg', 'FzfSelected'],
-"     \ 'bg+':        ['bg', 'FzfSelected'],
-"     \ 'hl+':        ['fg', 'FzfMatchSelected'],
-"     \ 'info':       ['fg', 'Comment'],
-"     \ 'border':     ['fg', 'FzfBorder'],
-"     \ 'prompt':     ['fg', 'FzfTitle'],
-"     \ 'pointer':    ['fg', 'FzfTitle'],
-"     \ 'marker':     ['fg', 'MoreMsg'],
-"     \ 'spinner':    ['fg', 'MoreMsg'],
-"     \ 'header':     ['fg', 'Comment']
-"     \ }
