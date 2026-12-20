@@ -1,11 +1,11 @@
 " Appearance
-if exists('+termguicolors') && ($COLORTERM ==# 'truecolor' || $COLORTERM ==# '24bit')
+if exists('+termguicolors')
     set termguicolors
 endif
 
-syntax enable
 filetype plugin indent on
 colorscheme graphite
+syntax enable
 
 set number
 set relativenumber
