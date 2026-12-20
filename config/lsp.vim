@@ -86,24 +86,31 @@ nnoremap <silent> K :call <SID>hover_or_keyword()<CR>
 
 " Register rust-analyzer
 if executable('rust-analyzer')
-	augroup lsp_rust
-		autocmd!
-		autocmd User lsp_setup call lsp#register_server({
-			\ 'name': 'rust-analyzer',
-			\ 'cmd': {server_info -> ['rust-analyzer']},
-			\ 'allowlist': ['rust'],
-			\ 'initialization_options': {
-            \     'rustfmt': {
-            \         'extraArgs': ['+nightly']
-            \     }
-            \ },
-            \ 'workspace_config': {
-            \     'rust-analyzer': {
-            \         'rustfmt': {
-            \             'extraArgs': ['+nightly']
-            \         }
-            \     }
-            \ }
-			\ })
-	augroup END
+    au User lsp_setup call lsp#register_server({
+		\ 'name': 'rust-analyzer',
+		\ 'cmd': {server_info -> ['rust-analyzer']},
+		\ 'allowlist': ['rust'],
+		\ 'initialization_options': {
+        \     'rustfmt': {
+        \         'extraArgs': ['+nightly']
+        \     }
+        \ },
+        \ 'workspace_config': {
+        \     'rust-analyzer': {
+        \         'rustfmt': {
+        \             'extraArgs': ['+nightly']
+        \         }
+        \     }
+        \ }
+		\ })
+endif
+
+" Register taplo
+if executable('taplo')
+    au User lsp_setup call lsp#register_server({
+        \ 'name': 'taplo',
+        \ 'cmd': {server_info->['taplo', 'lsp', 'stdio']},
+        \ 'allowlist': ['toml'],
+        \ 'workspace_config': {},
+        \ })
 endif

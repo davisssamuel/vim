@@ -4,6 +4,26 @@ Used as a reference for Vim 8.0 on the air-gapped environment at work.
 
 ---
 
+Requirements:
+
+- git
+- vim (8.0+)
+- rust-analyzer
+- taplo
+
+
+Install rust-analyzer with `rustup`:
+
+```
+rustup component add rust-analyzer
+```
+
+Install taplo with `cargo`:
+
+```
+cargo install taplo-cli --locked --features lsp
+```
+
 Clone this repo and its submodules to your home directory:
 
 ```
