@@ -1,11 +1,13 @@
-My Vim 8.0 configuration. Made for Rust development. Used as a reference for my air-gapped work environment.
+My Vim (8.0+) configuration. Made for Rust development.
+
+Used as a reference for Vim 8.0 on the air-gapped environment at work.
 
 ---
 
 Clone this repo and its submodules to your home directory:
 
 ```
-git clone --recurse-submodules --shallow-submodules https://github.com/davisssamuel/vim
+git clone --recurse-submodules --depth=1 -submodules https://github.com/davisssamuel/vim
 ```
 
 Add the following to your `~/.vimrc`:
@@ -20,6 +22,4 @@ source ~/.vim/config/fzf.vim
 
 ---
 
-Preview uses the `slate_modern` colorscheme. This config now uses [graphite.vim](https://github.com/davisssamuel/graphite.vim). Font is JetBrains Mono.
-
-![screenshot](screenshot.png)
+This config includes the `slate_modern` colorscheme in `colors` but now uses [graphite.vim](https://github.com/davisssamuel/graphite.vim).
