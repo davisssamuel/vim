@@ -1,7 +1,5 @@
 My Vim (8.0+) configuration. Made for Rust development.
 
-Used as a reference for Vim 8.0 on the air-gapped environment at work.
-
 ---
 
 Requirements:
