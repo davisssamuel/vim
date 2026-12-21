@@ -1,4 +1,4 @@
-My Vim (8.0+) configuration. Made for Rust development.
+My Vim configuration. Made for Rust development.
 
 ---
 
@@ -9,8 +9,7 @@ Requirements:
 - rust-analyzer
 - taplo
 
-
-Install rust-analyzer with `rustup`:
+Install rust-analyzer with [`rustup`](https://rustup.rs/):
 
 ```
 rustup component add rust-analyzer
